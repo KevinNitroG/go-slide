@@ -157,3 +157,67 @@ func (f *File) Write(p []byte) (n int, err error) {
     // ...
 }
 ```
+
+---
+hideInToc: true
+---
+
+## Type Definition & Alias
+
+**Type Definition** creates a **distinct type** with its own methods:
+
+```go
+// New distinct type
+type UserID int
+
+func (id UserID) IsValid() bool {
+    return id > 0
+}
+
+// Cannot assign int to UserID directly
+var id UserID = 123
+// var x int = id  // compile error!
+```
+
+**Type Alias** creates a **synonym** — assignment is implicit:
+
+```go
+// Alias (Go 1.9+)
+type UserID = int
+
+// Can assign int to UserID directly
+var id UserID = 123
+var x int = id  // OK!
+```
+
+---
+hideInToc: true
+---
+
+## Duck Typing
+
+Go is a **duck-typed language** — if a value behaves like an interface, it satisfies it **implicitly**, without explicit declaration.
+
+This contrasts with **compile-time typed languages** (Java, C#, C++) that require explicit interface declaration.
+
+```go
+// No need to say "Quacker implements Quack"
+type Duck struct {}
+func (d Duck) Quack() string { return "quack!" }
+
+type Goose struct {}
+func (g Goose) Quack() string { return "honk!" }
+
+// Both implicitly satisfy Quacker
+type Quacker interface {
+    Quack() string
+}
+
+// This works — structural typing
+var q Quacker = Duck{}
+var q Quacker = Goose{}
+```
+
+**Similar duck-typed languages:** JavaScript, TypeScript, Ruby, Python
+
+**Key benefit:** Decoupling — no need for inheritance hierarchies or ceremony.

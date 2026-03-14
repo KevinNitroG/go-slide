@@ -175,3 +175,35 @@ s := make([]int, 0)       // []int, empty slice
 m := make(map[string]int) // map[string]int, empty map
 ch := make(chan int)      // chan int, unbuffered channel
 ```
+
+---
+hideInToc: true
+---
+
+## Sets in Go
+
+Go has no built-in `set` type. Use a **map with empty struct as values** to simulate sets:
+
+```go
+// Set of strings
+set := make(map[string]struct{})
+
+// Add elements
+set["apple"] = struct{}{}
+set["banana"] = struct{}{}
+
+// Check membership
+if _, exists := set["apple"]; exists {
+    fmt.Println("apple is in the set")
+}
+
+// Remove element
+delete(set, "apple")
+
+// Iterate
+for item := range set {
+    fmt.Println(item)
+}
+```
+
+> The **empty struct** `struct{}{}` uses **zero memory**, making this the idiomatic Go pattern for sets.

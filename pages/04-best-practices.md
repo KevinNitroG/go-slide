@@ -89,3 +89,43 @@ func main() {
 {"time":"2023-03-15T12:59:22.227472149+01:00","level":"ERROR","msg":"Error message"}
 <!-- prettier-ignore-end -->
 ```
+
+---
+hideInToc: true
+---
+
+## Dependency Injection with Wire
+
+**Wire** is Google's code generation tool for dependency injection — zero runtime overhead:
+
+```go
+// Define a provider function
+func NewUserService(db *Database, logger *slog.Logger) *UserService {
+    return &UserService{db: db, logger: logger}
+}
+
+// Define a Wire injector (wire.go)
+//go:build wireinject
+// +build wireinject
+
+func InitializeUserService() *UserService {
+    wire.Build(
+        NewDatabase,
+        NewLogger,
+        NewUserService,
+    )
+    return nil // replaced by generated code
+}
+```
+
+Wire generates:
+
+- **Type-safe** initialization code at compile-time
+- **No reflection** — purely compile-time code generation
+- **Zero runtime cost** — faster than runtime DI frameworks
+
+```bash
+wire ./...  # generates wire_gen.go with InitializeUserService implementation
+```
+
+> Cleaner alternative to manual dependency passing or global singletons.
